@@ -1,3 +1,2 @@
 # Write-up
-
-Standoff365
+[Standoff365 WEB](https://github.com/stxrmyq/Write-up/blob/main/Standoff365_writeUP.md)
