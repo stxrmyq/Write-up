@@ -19,7 +19,7 @@
 7. Получаем реверс-шелл в `nc`.
 8. Читаем флаг:
    ```bash
-   cat /home/rceflag
+   /home/rceflag
    ```
 
 ---
@@ -49,7 +49,7 @@
    ```
 6. Получаем права `root` и читаем флаг:
    ```bash
-   cat /home/lpeflag
+   /home/lpeflag
    ```
 
 ---
@@ -117,11 +117,30 @@
    - Подставляем в параметр `&cmd=` реверс-шелл в **URL-кодировке**.
    - Получаем шелл и читаем флаг:
      ```bash
-     cat /home/rceflag
+     /home/rceflag
      ```
 
 ---
-
 ### web-2-3 Локальное повышение привилегий (LPE) на узле `www.edu.stf`
 
-*(В процессе...)*
+1. Стабилизируем шелл:
+   ```bash
+   python3 -c 'import pty; pty.spawn("/bin/bash")'
+   ```
+   > В подсказках у нас говорится про ту же CVE-2023-4911, что и в web-1, но сам компилятор `gcc` нам недоступен.
+
+2. Берем готовый скрипт на питоне [cve-2023-4911](https://github.com/kernelkrise/cve-2023-4911).
+3. Грузим на атакуемую машину и даем права.
+4. Запускаем и видим вывод с ошибкой:
+
+<img width="913" height="404" alt="image" src="https://github.com/user-attachments/assets/1b37e981-f94d-4a1e-8f82-8a677738e830" />
+
+5. Уязвимость жестко прописывает в таблице соответствия `ld.so` идентификаторы сборок и смещения в памяти. Идентификатор сборки для этой цели отсутствует в таблице. Решение: добавить его вручную с правильным значением смещения:
+   ```python
+   "35b410ef6ccdab4a7edeb2fdf801b8b65e8d19cc": 561,
+   ```
+<img width="706" height="119" alt="image" src="https://github.com/user-attachments/assets/4b4fbbb7-5c69-4063-b697-0596eeed0136" />
+
+
+<img width="959" height="627" alt="image" src="https://github.com/user-attachments/assets/a681ae31-9752-40fa-b072-4e9f6470001c" />
+6. Получаем рута и флаг /home/lpeflag
