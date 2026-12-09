@@ -184,3 +184,17 @@
    php /tmp/shell.php
    ```
 8. Получаем шелл и флаг.
+
+---
+
+## WEB-4
+
+### web-4 Удаленное выполнение кода (RCE) на узле shop.edu.stf
+
+1. Находим http://10.124.1.238/**index.php** с слабой проверкой пароля.
+2. Заходим с помощью логина и пароля указав -: ```;```
+3. Заходим в профиль и видим смену аватара пользователя.
+4. [POC](https://www.exploit-db.com/exploits/50106) - ознакамливаемся со вторым поком.
+5. Делаем похожий запрос в burp <img width="743" height="598" alt="image" src="https://github.com/user-attachments/assets/1db61b4f-8c5a-4b2c-afca-651a41cc54d8" />
+6. Получаем RCE.
+7. http://shop.edu.stf/assets/img/Profile_Uploaded/rev2.php?rev=/home/rceflag - получаем флаг
